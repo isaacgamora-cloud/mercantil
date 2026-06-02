@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercantil Distribuidora de Peças</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIÁVEIS DE CORES DA MARCA --- */
+        :root {
+            --azul-principal: #0a3d82;    /* Azul Mercantil forte/confiável */
+            --azul-escuro: #062653;       /* Variação para degradê e hover */
+            --amarelo-destaque: #f2bd1d;  /* Amarelo Mercantil para botões/detalhes */
+            --amarelo-hover: #dbaa16;     /* Amarelo levemente mais escuro para efeito hover */
+            --branco: #ffffff;
+            --cinza-fundo: #f4f6f9;
+            --texto-escuro: #1c2833;
+        }
+
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-escuro) 100%);
+            min-height: 100vh;
+            color: var(--branco);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* --- CABEÇALHO (PERFIL) --- */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        /* SOLUÇÃO DEFINITIVA: Exibe a imagem original sem criar formas artificiais por cima */
+        .logo-mercado {
+            width: 100%;
+            max-width: 260px;       /* Controla o tamanho ideal na tela */
+            height: auto;           /* Garante a proporção original da imagem e impede distorções */
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .brand-bio {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 85%;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* --- LINKS (ESTILO LINK TREE) --- */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 16px 24px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--branco);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .link-button i {
+            font-size: 20px;
+            width: 30px;
+            text-align: left;
+        }
+
+        .link-button::after {
+            content: '\203A';
+            font-size: 22px;
+            opacity: 0.6;
+            transition: transform 0.3s;
+        }
+
+        .link-button:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            border-color: var(--amarelo-destaque);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .link-button:hover::after {
+            transform: translateX(3px);
+            opacity: 1;
+        }
+
+        /* --- DESTAQUES ESPECIAIS --- */
+        .btn-whatsapp {
+            background-color: #25d366;
+            border-color: #25d366;
+            color: var(--branco);
+        }
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            border-color: #20ba5a;
+        }
+
+        .btn-highlight {
+            background-color: var(--amarelo-destaque);
+            border-color: var(--amarelo-destaque);
+            color: var(--texto-escuro);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-highlight i {
+            color: var(--texto-escuro);
+        }
+        .btn-highlight:hover {
+            background-color: var(--amarelo-hover);
+            border-color: var(--amarelo-hover);
+            color: var(--texto-escuro);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 0 0 6px 6px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- RODAPÉ --- */
+        .footer {
+            margin-top: 40px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="header">
+            <img src="logo.png" alt="Mercantil Distribuidora de Peças" class="logo-mercado">
+            <h1 class="brand-name">Mercantil Distribuidora de Peças</h1>
+            <p class="brand-bio">A linha mais completa de peças para motores automotivos. Qualidade, variedade e agilidade! 💥👊🏻</p>
+        </header>
+
+        <main class="links-wrapper">
+
+            <a href="https://wa.me/553133048222?text=Ol%C3%A1%21+Vim+do+Instagram+e+gostaria+de+fazer+uma+cota%C3%A7%C3%A3o+de+pe%C3%A7as." target="_blank" class="link-button btn-whatsapp">
+                <span><i class="fab fa-whatsapp"></i> Atendimento WhatsApp</span>
+            </a>
+
+            <a href="https://suapagina.com.br/ecommerce" target="_blank" class="link-button btn-highlight">
+                <span class="badge">Desconto</span>
+                <span><i class="fas fa-shopping-cart"></i> Compre Online com Desconto</span>
+            </a>
+
+            <a href="https://www.mercadolivre.com.br/pagina/mercantilpecas" target="_blank" class="link-button">
+                <span><i class="fas fa-store"></i> Nossa Loja no Mercado Livre</span>
+            </a>
+
+            <a href="https://mercantilpecas.com.br" target="_blank" class="link-button">
+                <span><i class="fas fa-globe"></i> Nosso Site Oficial</span>
+            </a>
+
+            <a href="https://www.facebook.com/mercantilpecas" target="_blank" class="link-button">
+                <span><i class="fab fa-facebook-f"></i> Siga-nos no Facebook</span>
+            </a>
+
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Mercantil Distribuidora de Peças LTDA</p>
+            <p>Todos os direitos reservados</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
